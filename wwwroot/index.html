@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Servicio de Texto SMB</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .form-group { margin-bottom: 20px; }
+        textarea { width: 100%; height: 150px; padding: 10px; }
+        .status { padding: 10px; margin: 10px 0; border-radius: 4px; }
+        .success { background-color: #dff0d8; border: 1px solid #d6e9c6; }
+        .error { background-color: #f2dede; border: 1px solid #ebccd1; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Servicio de Texto SMB</h1>
+        <p>Recurso compartido: //172.20.10.7/Compartido</p>
+        
+        <h2>Guardar Texto (POST)</h2>
+        <form id="saveForm">
+            <div class="form-group">
+                <label for="filename">Nombre del archivo:</label>
+                <input type="text" id="filename" required>
+            </div>
+            <div class="form-group">
+                <label for="content">Contenido:</label>
+                <textarea id="content" required></textarea>
+            </div>
+            <button type="submit">Guardar Texto</button>
+        </form>
+        <div id="saveStatus"></div>
+        
+        <h2>Leer Texto (GET)</h2>
+        <div class="form-group">
+            <label for="readFilename">Nombre del archivo:</label>
+            <input type="text" id="readFilename" required>
+        </div>
+        <button onclick="readText()">Leer Texto</button>
+        <pre id="textContent"></pre>
+    </div>
+
+    <script>
+        document.getElementById('saveForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const filename = document.getElementById('filename').value;
+            const content = document.getElementById('content').value;
+            const statusDiv = document.getElementById('saveStatus');
+            statusDiv.innerHTML = '';
+            
+            if (!filename || !content) {
+                showStatus('Nombre y contenido son requeridos', 'error', statusDiv);
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('filename', filename);
+            formData.append('content', content);
+            
+            try {
+                const response = await fetch('/save-text', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (response.ok) {
+                    const result = await response.text();
+                    showStatus(result, 'success', statusDiv);
+                } else {
+                    const error = await response.text();
+                    showStatus(`Error: ${error}`, 'error', statusDiv);
+                }
+            } catch (error) {
+                showStatus(`Error de conexión: ${error.message}`, 'error', statusDiv);
+            }
+        });
+        
+        async function readText() {
+            const filename = document.getElementById('readFilename').value.trim();
+            const contentDiv = document.getElementById('textContent');
+            contentDiv.textContent = "Cargando...";
+            
+            if (!filename) {
+                contentDiv.textContent = "Por favor ingresa un nombre de archivo";
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/read-text/${filename}`);
+                if (response.ok) {
+                    const text = await response.text();
+                    contentDiv.textContent = text;
+                } else {
+                    const error = await response.text();
+                    contentDiv.textContent = `Error: ${error}`;
+                }
+            } catch (error) {
+                contentDiv.textContent = `Error de conexión: ${error.message}`;
+            }
+        }
+        
+        function showStatus(message, type, container) {
+            const div = document.createElement('div');
+            div.className = `status ${type}`;
+            div.textContent = message;
+            container.appendChild(div);
+        }
+    </script>
+</body>
+</html>

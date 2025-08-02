@@ -1,0 +1,25 @@
+{
+  "Files": [
+    {
+      "Id": "/home/roberto/Escritorio/csharp/SmbFileService/wwwroot/index.html",
+      "PackagePath": "staticwebassets/index.html"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.SmbFileService.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.build.SmbFileService.props",
+      "PackagePath": "build\\SmbFileService.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.SmbFileService.props",
+      "PackagePath": "buildMultiTargeting\\SmbFileService.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.SmbFileService.props",
+      "PackagePath": "buildTransitive\\SmbFileService.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

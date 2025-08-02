@@ -1,0 +1,39 @@
+{
+  "Version": 1,
+  "Hash": "KAEdixc+uA7h+E55U7h2g7kq1rd2Fhpgm/cX6ZDTpzs=",
+  "Source": "SmbFileService",
+  "BasePath": "_content/SmbFileService",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "SmbFileService/wwwroot",
+      "Source": "SmbFileService",
+      "ContentRoot": "/home/roberto/Escritorio/csharp/SmbFileService/wwwroot/",
+      "BasePath": "_content/SmbFileService",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "/home/roberto/Escritorio/csharp/SmbFileService/wwwroot/index.html",
+      "SourceId": "SmbFileService",
+      "SourceType": "Discovered",
+      "ContentRoot": "/home/roberto/Escritorio/csharp/SmbFileService/wwwroot/",
+      "BasePath": "_content/SmbFileService",
+      "RelativePath": "index.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/index.html"
+    }
+  ]
+}
